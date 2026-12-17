@@ -6,4 +6,5 @@
   ansible.builtin.command: "{{ ssm_agent_bin }} -register -code {{ activation_code }} -id {{ activation_id }} -region {{ aws_region }}"
   args:
     creates: "{{ ssm_on_premise_creds_path }}"
+  no_log: true
   notify: "{{ ansible_facts['system'] }} | Restart amazon ssm agent"

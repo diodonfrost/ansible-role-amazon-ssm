@@ -84,8 +84,9 @@ To develop or test you'll need to have installed the following:
 * [Python](https://www.python.org/) (including python-pip)
 * [Ansible](https://www.ansible.com/)
 * [Molecule](http://molecule.readthedocs.io/)
-* [Virtualbox](https://www.virtualbox.org/) (windows test only)
-* [Vagrant](https://www.vagrantup.com/downloads.html) (windows test only)
+* [Libvirt](https://libvirt.org/) (windows test only)
+* [Virtualbox](https://www.virtualbox.org/) (macos test only)
+* [Vagrant](https://www.vagrantup.com/downloads.html) (windows and macos tests only)
 
 ### Testing with Docker ###
 
@@ -93,17 +94,17 @@ To develop or test you'll need to have installed the following:
 # Install requirements
 pip install -r requirements-dev.txt
 
-# Test role on CentOS 8
+# Test role on Ubuntu 24.04
 molecule test
 
-# Test role on Ubuntu 20.04
-image=ansible-ubuntu:20.04 molecule test
+# Test role on Ubuntu 26.04
+image=ansible-ubuntu:26.04 molecule test
 
-# Test role on Opensuse Leap
-image=ansible-opensuse:leap molecule test
+# Test role on Rocky Linux 9
+image=ansible-rockylinux:9 molecule test
 ```
 
-### Testing with Virtualbox ###
+### Testing with Vagrant ###
 
 ```shell
 # Test role on Windows

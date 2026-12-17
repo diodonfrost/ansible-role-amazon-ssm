@@ -4,6 +4,7 @@
 
 - name: Linux | Configure sudo with aws ssm agent
   ansible.builtin.copy:
-    content: "{{ allow_sudo | ternary('ssm-user ALL=(ALL) NOPASSWD:ALL', '#User rules for ssm-user') }}"
+    content: "{{ allow_sudo | ternary('ssm-user ALL=(ALL) NOPASSWD:ALL', '#User rules for ssm-user') }}\n"
     dest: /etc/sudoers.d/ssm-agent-users
     mode: '0440'
+    validate: /usr/sbin/visudo -cf %s

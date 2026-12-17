@@ -1,5 +1,6 @@
 ---
-- hosts: localhost
+- name: Test amazon_ssm role
+  hosts: localhost
   remote_user: root
   roles:
-    - ansible-role-amazon-ssm
+    - diodonfrost.amazon_ssm

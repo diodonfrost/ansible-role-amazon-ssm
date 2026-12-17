@@ -9,7 +9,12 @@ This role provide a compliance for install amazon-ssm on your target host.
 Requirements
 ------------
 
-None.
+This role requires ansible-core 2.19 or later and the `community.general` and
+`ansible.windows` collections:
+
+```shell
+ansible-galaxy collection install community.general ansible.windows
+```
 
 Role Variables
 --------------

@@ -26,19 +26,37 @@ Available variables are listed below, along with default values (see `defaults/m
 # defaults file for ansible-role-amazon-ssm
 
 # Enable or disable sudo access for ssm-user on Linux instances
-allow_sudo: true
+amazon_ssm_allow_sudo: "{{ allow_sudo }}"
 
 # (Optional) Setup activation id, used with on-premise instances
-activation_id:
+amazon_ssm_activation_id: "{{ activation_id }}"
 
 # (Optional) Setup activation code, used with on-premise instances
-activation_code:
+amazon_ssm_activation_code: "{{ activation_code }}"
 
 # (Optional) Setup aws region, used with on-premise instances
-aws_region:
+amazon_ssm_aws_region: "{{ aws_region }}"
 
 # Configure SSM Agent to communicate through an http and/or https proxy
+amazon_ssm_http_proxy_url: "{{ http_proxy_url }}"
+amazon_ssm_https_proxy_url: "{{ https_proxy_url }}"
+
+# Deprecated, use amazon_ssm_allow_sudo instead
+allow_sudo: true
+
+# Deprecated, use amazon_ssm_activation_id instead
+activation_id:
+
+# Deprecated, use amazon_ssm_activation_code instead
+activation_code:
+
+# Deprecated, use amazon_ssm_aws_region instead
+aws_region:
+
+# Deprecated, use amazon_ssm_http_proxy_url instead
 http_proxy_url:
+
+# Deprecated, use amazon_ssm_https_proxy_url instead
 https_proxy_url:
 ```
 
@@ -69,7 +87,7 @@ Remove sudo access to the ssm-user account on Linux instances
   roles:
     - role: diodonfrost.amazon_ssm
       vars:
-        allow_sudo: false
+        amazon_ssm_allow_sudo: false
 ```
 
 Register an on-premise instance with a hybrid activation
@@ -80,9 +98,9 @@ Register an on-premise instance with a hybrid activation
   roles:
     - role: diodonfrost.amazon_ssm
       vars:
-        activation_id: "{{ vault_ssm_activation_id }}"
-        activation_code: "{{ vault_ssm_activation_code }}"
-        aws_region: eu-west-1
+        amazon_ssm_activation_id: "{{ vault_ssm_activation_id }}"
+        amazon_ssm_activation_code: "{{ vault_ssm_activation_code }}"
+        amazon_ssm_aws_region: eu-west-1
 ```
 
 Configure SSM Agent to use a proxy on Linux and Windows instances
@@ -93,8 +111,8 @@ Configure SSM Agent to use a proxy on Linux and Windows instances
   roles:
     - role: diodonfrost.amazon_ssm
       vars:
-        http_proxy_url: http://proxy.example.com:3128
-        https_proxy_url: http://proxy.example.com:3128
+        amazon_ssm_http_proxy_url: http://proxy.example.com:3128
+        amazon_ssm_https_proxy_url: http://proxy.example.com:3128
 ```
 
 Local Testing

@@ -4,7 +4,8 @@ Ansible Role: amazon-ssm
 [![molecule](https://github.com/diodonfrost/ansible-role-amazon-ssm/workflows/molecule/badge.svg)](https://github.com/diodonfrost/ansible-role-amazon-ssm/actions)
 [![Ansible Galaxy](https://img.shields.io/badge/galaxy-diodonfrost.amazon_ssm-660198.svg)](https://galaxy.ansible.com/diodonfrost/amazon_ssm)
 
-This role provide a compliance for install amazon-ssm on your target host.
+This role installs the AWS Systems Manager agent (amazon-ssm-agent) on your
+target host.
 
 Requirements
 ------------
@@ -36,7 +37,7 @@ activation_code:
 # (Optional) Setup aws region, used with on-premise instances
 aws_region:
 
-# Configure SSM Agent to communicate through an https or/and https proxy
+# Configure SSM Agent to communicate through an http and/or https proxy
 http_proxy_url:
 https_proxy_url:
 ```

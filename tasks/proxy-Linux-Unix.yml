@@ -2,31 +2,27 @@
 # Configure http/https proxy
 # https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-proxy-with-ssm-agent.html
 
-- name: Linux/Unix | Configure proxy with upstart
-  ansible.builtin.lineinfile:
-    path: /etc/init.d/amazon-ssm-agent.override
-    regexp: "{{ item.regexp }}"
-    line: "{{ item.line }}"
+- name: Linux/Unix | Create systemd drop-in directory
+  ansible.builtin.file:
+    path: "/etc/systemd/system/{{ ssm_service }}.service.d"
     owner: root
     group: root
-  notify: Linux | Restart amazon ssm agent
-  when: ansible_facts['service_mgr'] == "upstart"
-  loop:
-    - { regexp: '^env http_proxy', line: 'env http_proxy={{ http_proxy_url }}' }
-    - { regexp: '^env https_proxy', line: 'env https_proxy={{ https_proxy_url }}' }
-    - { regexp: '^env no_proxy=', line: 'env no_proxy=169.254.169.254' } # instance metadata endpoint
+    mode: '0755'
+    state: directory
+  when: ansible_facts['service_mgr'] == "systemd"
 
 - name: Linux/Unix | Configure proxy with systemd
-  ansible.builtin.lineinfile:
-    path: "{{ ssm_systemd_file }}"
-    regexp: "{{ item.regexp }}"
-    line: "{{ item.line }}"
-    insertafter: '\[Service\]'
+  ansible.builtin.copy:
+    content: |
+      [Service]
+      Environment="http_proxy={{ http_proxy_url }}"
+      Environment="https_proxy={{ https_proxy_url }}"
+      Environment="no_proxy=169.254.169.254"
+    dest: "/etc/systemd/system/{{ ssm_service }}.service.d/proxy.conf"
     owner: root
     group: root
-  notify: Linux | Restart amazon ssm agent
+    mode: '0644'
+  notify:
+    - Linux systemd reload
+    - Linux | Restart amazon ssm agent
   when: ansible_facts['service_mgr'] == "systemd"
-  loop:
-    - { regexp: '^Environment="http_proxy', line: 'Environment="http_proxy={{ http_proxy_url }}"' }
-    - { regexp: '^Environment="https_proxy', line: 'Environment="https_proxy={{ https_proxy_url }}"' }
-    - { regexp: '^Environment="no_proxy', line: 'Environment="no_proxy=169.254.169.254"' } # instance metadata endpoint

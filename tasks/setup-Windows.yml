@@ -11,17 +11,11 @@
       - /quiet
       - /norestart
     state: present
-  when:
-    - not activation_code
-    - not activation_id
-    - not aws_region
+  when: activation_code is none or activation_id is none or aws_region is none
 
 - name: Windows | Manage aws ssm agent service
   ansible.windows.win_service:
     name: "{{ ssm_service }}"
     start_mode: auto
     state: started
-  when:
-    - not activation_code
-    - not activation_id
-    - not aws_region
+  when: activation_code is none or activation_id is none or aws_region is none

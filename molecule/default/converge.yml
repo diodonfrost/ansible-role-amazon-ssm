@@ -3,3 +3,6 @@
   hosts: all
   roles:
     - role: diodonfrost.amazon_ssm
+      vars:
+        http_proxy_url: http://127.0.0.1:3128
+        https_proxy_url: http://127.0.0.1:3128

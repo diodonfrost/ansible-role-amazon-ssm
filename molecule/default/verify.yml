@@ -14,9 +14,15 @@
         path: /etc/sudoers.d/ssm-agent-users
       register: ssm_sudo_result
 
+    - name: Linux | Amazon ssm agent service should use the proxy
+      ansible.builtin.systemd_service:
+        name: "amazon-ssm-agent"
+      register: ssm_proxy_result
+
     - name: Linux | Verify commands outputs
       ansible.builtin.assert:
         that:
           - not ssm_service_result.changed
           - ssm_sudo_result.stat.exists
+          - "'https_proxy=http://127.0.0.1:3128' in ssm_proxy_result.status.Environment"
         success_msg: "All tests passed"

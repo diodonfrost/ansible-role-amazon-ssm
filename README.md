@@ -72,6 +72,31 @@ Remove sudo access to the ssm-user account on Linux instances
         allow_sudo: false
 ```
 
+Register an on-premise instance with a hybrid activation
+```yaml
+---
+- hosts: localhost
+  become: true
+  roles:
+    - role: diodonfrost.amazon_ssm
+      vars:
+        activation_id: "{{ vault_ssm_activation_id }}"
+        activation_code: "{{ vault_ssm_activation_code }}"
+        aws_region: eu-west-1
+```
+
+Configure SSM Agent to use a proxy on Linux and Windows instances
+```yaml
+---
+- hosts: localhost
+  become: true
+  roles:
+    - role: diodonfrost.amazon_ssm
+      vars:
+        http_proxy_url: http://proxy.example.com:3128
+        https_proxy_url: http://proxy.example.com:3128
+```
+
 Local Testing
 -------------
 

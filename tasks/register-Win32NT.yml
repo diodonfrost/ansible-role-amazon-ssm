@@ -9,10 +9,10 @@
     creates_path: C:\Program Files\Amazon\SSM\amazon-ssm-agent.exe
     arguments:
       - /q
-      - /log install.log
+      - /log
+      - install.log
       - CODE={{ activation_code }}
       - ID={{ activation_id }}
       - REGION={{ aws_region }}
-      - -Wait
     state: present
   no_log: true

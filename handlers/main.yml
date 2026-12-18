@@ -1,7 +1,7 @@
 ---
 # handlers file for ansible-role-amazon-ssm
 
-- name: Linux systemd reload
+- name: Linux | Reload systemd
   ansible.builtin.systemd:
     daemon_reload: true
 

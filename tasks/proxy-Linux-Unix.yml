@@ -23,6 +23,6 @@
     group: root
     mode: '0644'
   notify:
-    - Linux systemd reload
+    - Linux | Reload systemd
     - Linux | Restart amazon ssm agent
   when: ansible_facts['service_mgr'] == "systemd"

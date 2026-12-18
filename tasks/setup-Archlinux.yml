@@ -38,7 +38,7 @@
     owner: root
     group: root
     mode: '0644'
-  notify: Linux systemd reload
+  notify: Linux | Reload systemd
 
 - name: Archlinux | Manage aws ssm agent service
   ansible.builtin.service:

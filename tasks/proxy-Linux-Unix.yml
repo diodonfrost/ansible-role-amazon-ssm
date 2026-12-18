@@ -15,8 +15,8 @@
   ansible.builtin.copy:
     content: |
       [Service]
-      Environment="http_proxy={{ http_proxy_url }}"
-      Environment="https_proxy={{ https_proxy_url }}"
+      Environment="http_proxy={{ amazon_ssm_http_proxy_url }}"
+      Environment="https_proxy={{ amazon_ssm_https_proxy_url }}"
       Environment="no_proxy=169.254.169.254"
     dest: "/etc/systemd/system/{{ ssm_service }}.service.d/proxy.conf"
     owner: root

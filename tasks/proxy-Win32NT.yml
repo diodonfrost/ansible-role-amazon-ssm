@@ -6,6 +6,6 @@
   ansible.windows.win_regedit:
     path: 'HKLM:\SYSTEM\CurrentControlSet\Services\AmazonSSMAgent'
     name: Environment
-    data: ['http_proxy={{ http_proxy_url }}', 'https_proxy={{ https_proxy_url }}', 'no_proxy=169.254.169.254']
+    data: ['http_proxy={{ amazon_ssm_http_proxy_url }}', 'https_proxy={{ amazon_ssm_https_proxy_url }}', 'no_proxy=169.254.169.254']
     type: multistring
   notify: Windows | Restart amazon ssm agent

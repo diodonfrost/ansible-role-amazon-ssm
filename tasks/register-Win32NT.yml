@@ -11,8 +11,8 @@
       - /q
       - /log
       - install.log
-      - CODE={{ activation_code }}
-      - ID={{ activation_id }}
-      - REGION={{ aws_region }}
+      - CODE={{ amazon_ssm_activation_code }}
+      - ID={{ amazon_ssm_activation_id }}
+      - REGION={{ amazon_ssm_aws_region }}
     state: present
   no_log: true

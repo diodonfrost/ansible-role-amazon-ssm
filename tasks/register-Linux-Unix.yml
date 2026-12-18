@@ -9,7 +9,9 @@
     mode: '0700'
 
 - name: Linux/Unix | Register on-premise host
-  ansible.builtin.command: "{{ ssm_agent_bin }} -register -code {{ activation_code }} -id {{ activation_id }} -region {{ aws_region }}"
+  ansible.builtin.command: >-
+    {{ ssm_agent_bin }} -register -code {{ amazon_ssm_activation_code }}
+    -id {{ amazon_ssm_activation_id }} -region {{ amazon_ssm_aws_region }}
   args:
     creates: "{{ ssm_on_premise_creds_path }}"
   no_log: true
